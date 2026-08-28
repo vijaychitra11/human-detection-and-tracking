@@ -132,7 +132,7 @@ detect/
 
 ```bash
 
-git clone https://github.com/YOUR\_USERNAME/yolov8-deepsort-human-tracking.git
+git clone https://github.com/vijaychitra11/yolov8-deepsort-human-tracking.git
 
 cd yolov8-deepsort-human-tracking
 
@@ -386,7 +386,7 @@ As people move, Deep SORT attempts to maintain the same ID.
 
 
 
-Your Name
+Vijay Chitra
 
 
 
