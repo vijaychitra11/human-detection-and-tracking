@@ -68,7 +68,7 @@ human_detection_tracking/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/vijaychitra11/yolov8-deepsort-human-tracking.git
+git clone https://github.com/vijaychitra11/human-detection-and-tracking.git
 ```
 
 Move into the project folder:
