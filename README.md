@@ -1,398 +1,224 @@
-\# Human Detection and Tracking using YOLOv8 and Deep SORT
+# Human Detection and Tracking using YOLOv8 and Deep SORT
 
+This project performs real-time human detection and multi-object tracking from video using **YOLOv8**, **Deep SORT**, and **OpenCV**.
 
+YOLOv8 detects people in each video frame, while Deep SORT assigns a unique tracking ID to each detected person and helps maintain that ID across consecutive frames.
 
-This project performs real-time human detection and multi-object tracking using \*\*YOLOv8\*\*, \*\*Deep SORT\*\*, and \*\*OpenCV\*\*.
+## Features
 
+- 👤 Human detection using YOLOv8
+- 🎯 Detects only the `person` class
+- 🆔 Unique tracking ID for each person
+- 🔄 Multi-object tracking using Deep SORT
+- 🎥 Supports video input
+- 📹 Real-time detection visualization
+- 💾 Can be extended to save output videos
 
-
-The system detects people in a video and assigns a unique ID to each person. Deep SORT helps maintain the same ID as a person moves across multiple video frames.
-
-
-
-\## Features
-
-
-
-\- Human detection using YOLOv8
-
-\- Detects only the `person` class
-
-\- Multi-object tracking using Deep SORT
-
-\- Unique tracking ID for each person
-
-\- Supports video input
-
-\- Real-time visualization using OpenCV
-
-
-
-\## Project Architecture
-
-
+## Project Architecture
 
 ```text
-
 Input Video
-
-&#x20;    |
-
-&#x20;    v
-
+     │
+     ▼
 OpenCV Frame Extraction
-
-&#x20;    |
-
-&#x20;    v
-
+     │
+     ▼
 YOLOv8 Person Detection
-
-&#x20;    |
-
-&#x20;    v
-
+     │
+     ▼
 Bounding Boxes + Confidence
-
-&#x20;    |
-
-&#x20;    v
-
+     │
+     ▼
 Deep SORT Tracker
-
-&#x20;    |
-
-&#x20;    v
-
+     │
+     ▼
 Unique Person IDs
-
-&#x20;    |
-
-&#x20;    v
-
+     │
+     ▼
 Tracked Video Output
-
 ```
 
-
-
-\## Project Structure
-
-
+## Project Structure
 
 ```text
-
-detect/
-
+human_detection_tracking/
 │
-
 ├── main.py
-
 ├── README.md
-
-├── requirements.txt
-
 ├── .gitignore
-
+├── requirements.txt
 │
-
 ├── input/
-
 │   └── sample.mp4
-
 │
-
-└── output/
-
+├── output/
+│
+└── .venv/
 ```
 
+## Technologies Used
 
+- Python
+- YOLOv8
+- Deep SORT
+- OpenCV
 
-\## Technologies Used
+## Installation
 
-
-
-\- Python
-
-\- YOLOv8
-
-\- Deep SORT
-
-\- OpenCV
-
-
-
-\## Installation
-
-
-
-\### 1. Clone the repository
-
-
+### 1. Clone the Repository
 
 ```bash
-
 git clone https://github.com/vijaychitra11/yolov8-deepsort-human-tracking.git
-
-cd yolov8-deepsort-human-tracking
-
 ```
 
-
-
-\### 2. Create a virtual environment
-
-
+Move into the project folder:
 
 ```bash
-
-python -m venv .venv
-
+cd yolov8-deepsort-human-tracking
 ```
 
+### 2. Create a Virtual Environment
 
+```bash
+python -m venv .venv
+```
 
-\### 3. Activate the virtual environment
+### 3. Activate the Virtual Environment
 
-
-
-\#### Windows PowerShell
-
-
+#### Windows PowerShell
 
 ```powershell
-
-.\\.venv\\Scripts\\Activate.ps1
-
+.\.venv\Scripts\Activate.ps1
 ```
 
-
-
-\#### Windows Command Prompt
-
-
+#### Windows Command Prompt
 
 ```cmd
-
-.venv\\Scripts\\activate
-
+.venv\Scripts\activate
 ```
 
-
-
-\### 4. Install dependencies
-
-
+### 4. Install Dependencies
 
 ```bash
-
-pip install -r requirements.txt
-
+python -m pip install ultralytics opencv-python deep-sort-realtime setuptools
 ```
 
+## Input Video
 
-
-\## Input Video
-
-
-
-Place your video inside the `input` folder.
-
-
+Place your input video inside the `input` folder.
 
 Example:
 
-
-
 ```text
-
 input/sample.mp4
-
 ```
 
+Make sure the video filename matches the path used in `main.py`.
 
-
-Make sure the path in `main.py` matches your video filename:
-
-
+Example:
 
 ```python
-
-video\_path = "input/sample.mp4"
-
+VIDEO_PATH = "input/sample.mp4"
 ```
 
+## Run the Project
 
+Activate the virtual environment:
 
-\## Run the Project
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
+Run:
 
-
-Activate the virtual environment and run:
-
-
-
-```bash
-
+```powershell
 python main.py
-
 ```
-
-
 
 Press:
 
+```text
+Q
+```
 
+to stop the program.
+
+## How It Works
+
+### YOLOv8 Human Detection
+
+YOLOv8 processes each frame and detects the `person` class.
+
+In the COCO dataset:
 
 ```text
-
-Q
-
+Person Class ID = 0
 ```
-
-
-
-to stop the video.
-
-
-
-\## How It Works
-
-
-
-\### YOLOv8 Detection
-
-
-
-YOLOv8 processes each video frame and detects only humans.
-
-
-
-```python
-
-results = model(
-
-&#x20;   frame,
-
-&#x20;   classes=\[0],
-
-&#x20;   conf=0.5,
-
-&#x20;   verbose=False
-
-)
-
-```
-
-
-
-`classes=\[0]` represents the `person` class in the COCO dataset.
-
-
-
-\### Deep SORT Tracking
-
-
-
-YOLO detections are passed to Deep SORT.
-
-
-
-Deep SORT associates detections between consecutive frames and assigns a unique tracking ID.
-
-
 
 Example:
 
-
-
-```text
-
-Person A -> ID 1
-
-Person B -> ID 2
-
-Person C -> ID 3
-
+```python
+results = model(
+    frame,
+    classes=[0],
+    conf=0.5,
+    verbose=False
+)
 ```
 
+### Deep SORT Tracking
 
+YOLO detections are passed to Deep SORT.
 
-As people move, Deep SORT attempts to maintain the same ID.
+Deep SORT associates the same person across multiple frames and assigns a unique ID.
 
-
-
-\## Example Output
-
-
+Example:
 
 ```text
-
-+----------------------------------+
-
-|                                  |
-
-|   +-------------+                |
-
-|   | Person ID: 1|                |
-
-|   |             |                |
-
-|   +-------------+                |
-
-|                                  |
-
-|                +-------------+   |
-
-|                | Person ID: 2|   |
-
-|                |             |   |
-
-|                +-------------+   |
-
-|                                  |
-
-+----------------------------------+
-
+Person → ID: 1
+Person → ID: 2
+Person → ID: 3
 ```
 
+As a person moves through the video, the system attempts to maintain the same tracking ID.
 
+## Example Output
 
-\## Future Improvements
+```text
++--------------------------------------+
+|                                      |
+|   ┌────────────────┐                 |
+|   │ Person ID: 1   │                 |
+|   │                │                 |
+|   └────────────────┘                 |
+|                                      |
+|                 ┌────────────────┐   |
+|                 │ Person ID: 2   │   |
+|                 │                │   |
+|                 └────────────────┘   |
+|                                      |
++--------------------------------------+
+```
 
+## Future Improvements
 
+- Person counting
+- Unique visitor counting
+- Entry and exit detection
+- Line crossing detection
+- Trajectory visualization
+- Zone-based monitoring
+- CCTV camera support
+- RTSP live stream support
+- Alert system
+- Save tracked output video
 
-\- Save tracked output video
+## Author
 
-\- Person counting
+**Vijay Chitra**
 
-\- Unique visitor counting
+GitHub: https://github.com/vijaychitra11
 
-\- Trajectory visualization
-
-\- Line crossing detection
-
-\- Entry and exit counting
-
-\- CCTV camera support
-
-\- RTSP stream support
-
-\- Vehicle detection and tracking
-
-
-
-\## Author
-
-
-
-Vijay Chitra
-
-
-
-\## License
-
-
+## License
 
 This project is created for learning and research purposes.
-
